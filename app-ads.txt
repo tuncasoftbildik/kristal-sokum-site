@@ -1,0 +1,4 @@
+# Kristal Söküm — Google AdMob app-ads.txt
+# Canlı AdMob yayıncı kimliğiniz (pub-XXXXXXXXXXXXXXXX) hazır olduğunda
+# aşağıdaki placeholder satırdaki pub-0000000000000000 değerini güncelleyin.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

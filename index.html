@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kristal Söküm — 3D Mekanik Bulmaca | TuncaSoft</title>
+  <meta name="description" content="Zamanlayıcı yok! Kristal, pirinç ve mermer 3D objeleri 360° döndürerek sök, çöz ve rahatla. TuncaSoft tarafından geliştirilen Android bulmaca oyunu.">
+  <link rel="icon" type="image/png" href="icon-512x512.png">
+  <meta property="og:title" content="Kristal Söküm — 3D Mekanik Bulmaca">
+  <meta property="og:description" content="Zamanlayıcı yok! Kristal, pirinç ve mermer 3D objeleri sök, çöz ve rahatla.">
+  <meta property="og:image" content="https://tuncasoftbildik.github.io/kristal-sokum-site/feature-graphic-1024x500.png">
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #d7e0eb;
+      --gold: #c88a2b;
+      --gold-dark: #9a6518;
+      --gold-soft: #fef7e6;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fafd 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 4px 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.2px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 15px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--gold-dark); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(200, 138, 43, 0.35);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 34px 34px 26px;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      border: 2px solid rgba(253, 230, 138, 0.55);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(200, 138, 43, 0.22);
+      border: 1px solid rgba(232, 190, 103, 0.6);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 16.5px;
+      max-width: 600px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e5b357 0%, var(--gold) 100%);
+      color: #0f172a;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+    .feature-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-top: 3px solid var(--gold);
+    }
+
+    .section {
+      margin-top: 34px;
+    }
+    .section h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      letter-spacing: -0.2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 {
+      font-size: 16.5px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .support-box {
+      margin-top: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+    .support-box h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .support-box p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    .support-links a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .support-links a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 680px) {
+      .hero-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 26px 20px 22px;
+      }
+      .hero h1 { font-size: 28px; }
+      .hero-actions { justify-content: center; }
+      .topbar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <img src="icon-512x512.png" alt="Kristal Söküm simgesi">
+        <span>Kristal Söküm</span>
+      </a>
+      <nav>
+        <a href="./">Ana Sayfa</a>
+        <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+        <a href="#destek">Destek</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-top">
+        <img class="hero-icon" src="icon-512x512.png" alt="Kristal Söküm Uygulama İkonu">
+        <div>
+          <div class="badge">TUNCASOFT · ANDROID 3D BULMACA</div>
+          <h1>Kristal Söküm: 3D Bulmaca</h1>
+          <p>Zamanlayıcı yok, stres yok. Antik saatçi atölyesinde kristal cam, fırçalanmış pirinç ve mermer katmanları 360° döndürerek sök, mücevher vidaları eşleştir ve rahatla.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+            <a class="btn btn-ghost" href="#destek">Destek ve İletişim</a>
+          </div>
+        </div>
+      </div>
+      <img class="feature-banner" src="feature-graphic-1024x500.png" alt="Kristal Söküm 3D Lüks Bulmaca Görseli">
+    </section>
+
+    <section class="section">
+      <h2>Öne Çıkan Özellikler</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>24 El Yapımı 3D Lüks Obje</h3>
+          <p>Antik Cep Saati, Kristal Parfüm Şişesi, Denizci Pusulası ve Pirinç Usturlap gibi çok katmanlı mekanizmaları 360° keşfet.</p>
+        </article>
+        <article class="card">
+          <h3>Zamanlayıcısız Dingin Tempo</h3>
+          <p>Süre baskısı olmadan kendi hızında düşün. Buzlu vidalar, zincirli plakalar ve 3 akıllı güçlendirici ile stratejini kur.</p>
+        </article>
+        <article class="card">
+          <h3>ASMR Sesler &amp; 4 Stüdyo Teması</h3>
+          <p>Her vida dönüşü, buz çatlaması ve cam düşüşünde tatmin edici ses ve haptik geri bildirim. Kazandığın altınlarla 4 lüks temayı aç.</p>
+        </article>
+        <article class="card">
+          <h3>Lüks Atölye Vitrini</h3>
+          <p>Bölümlerden topladığın altın ve kristallerle 6 nadir müze eserini aşama aşama restore et. Tüm ilerlemen cihazında güvende kalır.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="support-box" id="destek">
+      <h2>Destek, İletişim ve Gizlilik</h2>
+      <p><strong>Kristal Söküm</strong> (<code>com.tuncasoft.kristalsokum</code>) hakkında destek talepleriniz, geri bildirimleriniz veya KVKK / GDPR gizlilik sorularınız için bizimle doğrudan e-posta üzerinden iletişime geçebilirsiniz.</p>
+      <p>Oyun hesap gerektirmez; bölüm ilerlemeniz ve tercihleriniz yalnızca cihazınızda saklanır. AB / Birleşik Krallık / İsviçre kullanıcıları diledikleri zaman oyun içi <em>Ayarlar → Gizlilik Tercihleri (AB / GDPR)</em> menüsünden onay ayarlarını güncelleyebilir.</p>
+      <div class="support-links">
+        <a href="mailto:tunca.bildik@gmail.com">tunca.bildik@gmail.com</a>
+        <a href="mailto:destek@tuncasoft.com">destek@tuncasoft.com</a>
+        <a href="gizlilik-politikasi.html">Gizlilik Politikası (TR / EN)</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 TuncaSoft — Kristal Söküm (<code>com.tuncasoft.kristalsokum</code>)</span>
+      <span><a href="gizlilik-politikasi.html">Gizlilik Politikası</a> · <a href="privacy.html">Privacy</a></span>
+    </footer>
+  </main>
+</body>
+</html>
